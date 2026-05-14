@@ -1,0 +1,45 @@
+#include <iostream>
+#include <cmath>  
+#include <iomanip>
+
+void calculateStatistics(double A[], int N) {
+    if (N <= 0) return;
+
+    double sum = 0;
+    for (int i = 0; i < N; ++i) {
+        sum += A[i];
+    }
+    double mean = sum / N;
+    double varianceSum = 0;
+    for (int i = 0; i < N; ++i) {
+        double diff = A[i] - mean;
+        varianceSum += diff * diff;
+    }
+    double variance = varianceSum / N;
+    double stdDeviation = std::sqrt(variance);
+
+    std::cout << std::fixed << std::setprecision(4);
+    std::cout << "Середнє арифметичне: " << mean << std::endl;
+    std::cout << "Варіація (дисперсія): " << variance << std::endl;
+    std::cout << "Середнє відхилення (sigma): " << stdDeviation << std::endl;
+}
+
+int main() {
+    int N;
+    std::cout << "Введіть розмір масиву N: ";
+    std::cin >> N;
+
+    if (N <= 0) return 0;
+
+    double* A = new double[N];
+    std::cout << "Введіть елементи масиву:" << std::endl;
+    for (int i = 0; i < N; ++i) {
+        std::cin >> A[i];
+    }
+
+    std::cout << "\n--- Статистичні показники ---" << std::endl;
+    calculateStatistics(A, N);
+
+    delete[] A;
+    return 0;
+}
